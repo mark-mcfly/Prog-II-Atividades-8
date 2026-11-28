@@ -1,0 +1,8 @@
+12. Desafio integrador - Classe Buffer
+
+Cada operação especial tem um papel importante no gerenciamento da memória:
+- Construtor parametrizado: aloca o vetor no heap com o tamanho pedido e inicializa todas as posições, evitando lixo de memória.
+- Destrutor (~Buffer): libera o array com delete[] quando o objeto deixa de existir, evitando vazamento de memória.
+- Construtor de cópia e atribuição por cópia: realizam cópia profunda alocando um novo vetor para o objeto destino e copiando os elementos (com verificação "this != &outro" na atribuição para evitar problemas na autoatribuição).
+- Construtor de movimento e atribuição por movimento: transferem diretamente o ponteiro de objetos temporários sem precisar alocar e copiar tudo de novo, deixando o código mais rápido.
+- Operador +: verifica antes se os dois buffers têm o mesmo tamanho; se forem diferentes, avisa o erro e retorna um buffer vazio em vez de acessar posições inválidas na memória.

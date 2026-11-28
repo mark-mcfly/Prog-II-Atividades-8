@@ -1,0 +1,5 @@
+9. Sobrecarga de operadores - Vetor3D
+
+Matematicamente, a soma de dois vetores tridimensionais (v1 + v2) resulta em um novo vetor cujas coordenadas são a soma de cada eixo (x1+x2, y1+y2, z1+z2), representando o deslocamento resultante. Já o produto escalar (v1 * v2) resulta em um único número real (x1*x2 + y1*y2 + z1*z2), relacionado ao ângulo e à projeção entre os dois vetores.
+
+A sobrecarga de operadores deixa o código bem mais legível porque permite escrever expressões da mesma forma que na matemática (v1 + v2 e v1 * v2), em vez de chamadas longas como v1.somar(v2).

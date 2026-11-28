@@ -1,0 +1,5 @@
+3. Lista de inicialização de membros
+
+A lista de inicialização é obrigatória para o atributo codigo porque ele foi declarado como const. Em C++, uma constante não pode ter seu valor alterado depois de criada na memória. Quando o programa entra no corpo do construtor (entre as chaves), os atributos já foram criados, então tentar fazer "codigo = c;" lá dentro gera erro de compilação. A lista de inicialização define o valor no exato momento em que o atributo é criado.
+
+Comparando com a atribuição no corpo do construtor: na lista de inicialização, cada atributo já nasce com o valor final. Já quando fazemos atribuição dentro das chaves, o C++ primeiro cria os atributos usando o construtor padrão (por exemplo, uma string vazia) e depois faz uma segunda operação de atribuição (=), o que gera trabalho extra e não funciona para membros const ou referências.

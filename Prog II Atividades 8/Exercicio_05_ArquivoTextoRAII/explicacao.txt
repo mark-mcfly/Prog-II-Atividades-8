@@ -1,0 +1,5 @@
+5. Destrutor e RAII
+
+O conceito de RAII (Resource Acquisition Is Initialization) liga o uso de um recurso do sistema ao tempo de vida de um objeto. Na classe ArquivoTexto, o arquivo é aberto logo no construtor, quando o objeto é criado, já verificando se houve erro na abertura.
+
+A liberação do recurso fica garantida no destrutor (~ArquivoTexto), que verifica se o arquivo está aberto e chama arquivo.close(). Como o objeto arq foi criado dentro de um bloco entre chaves { }, assim que o programa sai desse bloco o destrutor é chamado automaticamente pelo C++, garantindo que o arquivo sempre seja fechado sem risco de esquecimento.

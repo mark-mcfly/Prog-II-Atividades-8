@@ -1,0 +1,7 @@
+4. Cópia rasa e cópia profunda
+
+Quando não criamos um construtor de cópia, o compilador usa o construtor padrão que faz uma cópia rasa (shallow copy), copiando apenas o valor dos atributos. Se a classe tem um ponteiro (int* valor), os dois objetos passam a guardar o mesmo endereço de memória no heap.
+
+Isso causa dois problemas graves: primeiro, se alterarmos o conteúdo apontado em um objeto, o outro também muda sem querer, porque ambos apontam para o mesmo lugar. Segundo, quando o primeiro objeto sai de escopo e chama o destrutor (delete valor), aquela memória é liberada; quando o segundo objeto é destruído logo depois, ele tenta dar delete no mesmo endereço já liberado, causando erro de execução (falha de segmentação).
+
+A cópia profunda resolve isso alocando um novo espaço no heap dentro do construtor de cópia (valor = new int(*outro.valor)) e copiando o valor guardado. Assim, cada objeto tem seu próprio endereço e pode ser alterado ou destruído sem afetar o outro.

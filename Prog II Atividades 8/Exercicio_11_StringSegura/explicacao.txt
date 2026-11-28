@@ -1,0 +1,5 @@
+11. Diretivas =default e =delete
+
+A diretiva "= default" foi usada no construtor padrão StringSegura() = default para manter a versão gerada automaticamente pelo compilador mesmo após criarmos outros construtores na classe.
+
+Já a diretiva "= delete" foi aplicada no construtor de cópia e no operador de atribuição por cópia para proibir que dois objetos apontem para o mesmo texto alocado dinamicamente ou façam cópias acidentais. Para permitir mover os objetos em memória sem duplicar o vetor de caracteres, implementamos o construtor de movimento e a atribuição por movimento usando referências rvalue (&&), transferindo o ponteiro para o novo objeto e deixando o antigo como nullptr.

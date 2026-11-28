@@ -1,0 +1,5 @@
+8. Sobrecarga de operadores - Contador
+
+No incremento pré-fixado (Contador& operator++()), a função não recebe parâmetros, soma 1 ao atributo valor e retorna uma referência (*this) para o próprio objeto já atualizado.
+
+No incremento pós-fixado (Contador operator++(int)), usamos um parâmetro int fictício apenas para o compilador diferenciar as duas assinaturas. Dentro dela, salvamos uma cópia do objeto antes da soma, incrementamos o valor atual e retornamos a cópia antiga por valor. Por isso, começando em 5, ++c já devolve 6, enquanto c++ devolve 6 (valor antes de somar) e deixa c valendo 7.

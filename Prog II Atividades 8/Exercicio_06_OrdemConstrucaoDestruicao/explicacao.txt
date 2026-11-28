@@ -1,0 +1,11 @@
+6. Ordem de construção e destruição
+
+A ordem das mensagens exibidas na tela é:
+1. Construindo: Objeto 1
+2. Construindo: Objeto 2
+3. Destruindo: Objeto 2
+4. Construindo: Objeto 3
+5. Destruindo: Objeto 3
+6. Destruindo: Objeto 1
+
+Objetos locais são armazenados na pilha (stack) do programa e existem apenas dentro do bloco { } onde foram declarados. Por isso, o Objeto 2 é destruído assim que o bloco interno termina. Já os Objetos 1 e 3, declarados no main, são destruídos no encerramento da função na ordem inversa em que foram criados (o último a entrar é o primeiro a sair).

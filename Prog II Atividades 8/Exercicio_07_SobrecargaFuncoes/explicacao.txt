@@ -1,0 +1,5 @@
+7. Sobrecarga de funções
+
+O compilador diferencia funções com o mesmo nome através da lista de parâmetros (quantidade, tipo e ordem dos argumentos) usando uma técnica chamada name mangling, que gera nomes internos diferentes para cada assinatura na hora da compilação. Por isso, para diferenciar o retângulo (2 parâmetros double) do triângulo (que também usa base e altura), foi incluído um terceiro parâmetro char tipo.
+
+O tipo de retorno sozinho não serve para caracterizar sobrecarga porque, em C++, uma função pode ser chamada sem que o retorno seja guardado em uma variável (por exemplo, apenas "calcularArea(4.0);"). Se duas funções tivessem exatamente os mesmos parâmetros e mudassem só o retorno, o compilador não saberia qual das duas chamar.

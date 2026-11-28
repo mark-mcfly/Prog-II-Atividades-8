@@ -1,0 +1,16 @@
+10. Regras e boas práticas na sobrecarga de operadores
+
+(a) Criar um operador novo, inexistente na linguagem:
+Não é permitido. O C++ só permite sobrecarregar operadores que já existem na linguagem, não sendo possível inventar símbolos novos.
+
+(b) Alterar a precedência de +:
+Não é permitido. A precedência e a associatividade dos operadores são regras fixas do compilador e não podem ser mudadas.
+
+(c) Sobrecarregar a soma entre objetos de uma classe própria:
+É permitido. Como os operandos são de uma classe criada pelo programador, podemos definir a função operator+.
+
+(d) Redefinir a soma entre dois valores int:
+Não é permitido. Para sobrecarregar um operador, pelo menos um dos operandos precisa ser de um tipo definido pelo usuário (classe ou struct). Não dá para mudar o funcionamento de operadores entre tipos primitivos como int.
+
+(e) Utilizar + para excluir registros:
+Embora o compilador aceite se envolver uma classe própria, é uma péssima prática. Isso quebra o princípio da menor surpresa: qualquer pessoa que ler "a + b" no código vai esperar uma soma, junção ou concatenação, nunca que dados sejam apagados. Usar um operador com um sentido totalmente oposto ao esperado torna o código confuso, difícil de manter e aumenta muito o risco de apagar registros por engano.
